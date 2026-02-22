@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valera — Excellence, Engineered</title>
+    <link rel="icon" href="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771713194/bqqbaklevz1vj0l1noew.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --navy:#031327; /* deep navy */
+        --gold:#D4AF37; /* champagne gold */
+        --brand-purple:#3A0D4A; /* dark purple for Fahedox footer link */
+        --muted:#BFBFBF; /* muted light gray */
+        --card:#071021; /* card bg */
+        --divider-color: var(--navy); /* divider color follows Posters card color */
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%;}
+      body{
+        margin:0;
+        font-family: Inter, system-ui, Arial, sans-serif;
+        background: #000000; /* pure black base */
+        background-image: radial-gradient(circle at center, rgba(212,175,55,0.02) 0%, transparent 18%);
+        color:#f2f6f9;
+        overflow-x:hidden;
+      }
+      .topbar{
+        position:fixed;left:0;right:0;top:18px;z-index:40;pointer-events:auto;display:flex;justify-content:center;
+      }
+      .topbar-inner{
+        width:90%;max-width:1200px;height:62px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.3));
+        border-radius:34px;padding:10px 18px;display:flex;align-items:center;gap:18px;border:1px solid rgba(212,175,55,0.10);
+        box-shadow: 0 6px 28px rgba(212,175,55,0.06), inset 0 0 18px rgba(212,175,55,0.04);
+      }
+      .logo{font-weight:700;color:var(--gold);padding:4px 8px;border-radius:8px;display:flex;align-items:center;gap:12px}
+      .logo-img{height:40px;width:40px;display:inline-block;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(212,175,55,0.22);border:1px solid rgba(212,175,55,0.12)}
+      .nav{margin-left:auto;margin-right:auto;display:flex;gap:44px}
+      .nav a{color:#fff;text-decoration:none;opacity:0.9}
+      .contact-btn{background:var(--gold);border:none;color:#071021;padding:8px 14px;border-radius:20px;box-shadow:0 8px 24px rgba(212,175,55,0.18);font-weight:700;transition:transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms, background 220ms;will-change:transform,box-shadow}
+      .contact-btn:hover, .contact-btn:focus, .contact-btn:focus-visible{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 84px rgba(212,175,55,0.30), 0 8px 28px rgba(212,175,55,0.14);background:linear-gradient(180deg,var(--gold), #b98e2b);outline:none}
+      .contact-btn:active{transform:translateY(-2px) scale(0.99)}
+      .contact-btn:focus-visible{box-shadow:0 24px 84px rgba(212,175,55,0.34), 0 0 0 4px rgba(212,175,55,0.08)}
+
+      /* Header: make opaque for contrast */
+      .topbar-inner{background:rgba(3,19,39,0.94)!important}
+
+      /* Logo as clickable circle */
+      .logo{font-weight:700;color:var(--gold);padding:4px 8px;border-radius:50px;display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+      .logo-img{height:40px;width:40px;display:inline-block;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(212,175,55,0.22);border:1px solid rgba(212,175,55,0.12);transition:transform 220ms, box-shadow 220ms}
+      .logo:hover .logo-img, .logo:focus .logo-img{transform:scale(1.06);box-shadow:0 14px 40px rgba(212,175,55,0.30)}
+
+      /* Nav link hover/focus glow */
+      .nav a{color:#fff;text-decoration:none;opacity:0.95;transition:color 220ms, transform 220ms, text-shadow 220ms}
+      .nav a:hover, .nav a:focus, .nav a:focus-visible{color:var(--gold);text-shadow:0 0 18px rgba(212,175,55,0.45);transform:translateY(-4px);outline:none}
+
+      /* Section heading and card title hover glow */
+      .about-title:hover, .about-title:focus, .card h3:hover, .card h3:focus{color:var(--gold);text-shadow:0 0 22px rgba(212,175,55,0.36);transform:translateY(-3px)}
+
+      .hero{position:relative;height:90vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      .particle-canvas{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+      body{font-family: 'Montserrat', Inter, system-ui, Arial, sans-serif;}
+      .hero-inner{position:relative;z-index:2;text-align:center;padding-top:42px}
+      .hero-tagline{font-size:34px;font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:0.8px}
+      .hero-tagline .valera{color:var(--gold);text-shadow:0 0 28px rgba(212,175,55,0.45)}
+      .hero-tagline .pipe{color:rgba(255,255,255,0.95);margin:0 12px}
+      .hero-tagline .location{color:var(--muted);font-weight:700}
+      @media (max-width:1200px){.hero-tagline{font-size:28px}}
+      @media (max-width:800px){.hero-tagline{font-size:18px}.hero-title{font-size:40px}}
+      .hero-video{max-width:780px;width:62%;height:auto;border-radius:8px;box-shadow:0 24px 80px rgba(0,0,0,0.6);object-fit:contain;display:block;margin:0 auto}
+      .hero-video[aria-hidden="true"]{display:none}
+      .hero-logo{max-width:520px;width:60%;height:auto;display:block;margin:0 auto}
+      .hero-title{font-size:72px;margin:8px 0;color:#fff;font-weight:800}
+      .hero-title .glow{color:var(--gold);text-shadow:0 0 26px rgba(212,175,55,0.55),0 6px 36px rgba(212,175,55,0.12)}
+      .hero-sub{color:var(--muted);max-width:860px;margin:12px auto}
+      .q{color:var(--gold);text-shadow:0 0 22px rgba(212,175,55,0.45)}
+
+      /* marquee removed per request */
+
+      /* Section divider: animated glow band using divider color */
+      .section-divider{height:36px;width:100%;position:relative;overflow:hidden;margin:0;display:block}
+      .section-divider::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--divider-color);transform:translateY(-50%);box-shadow:0 0 28px var(--divider-color);border-radius:2px}
+      .section-divider::before{content:"";position:absolute;left:-50%;top:50%;width:200%;height:10px;background:linear-gradient(90deg, rgba(0,0,0,0) 0%, var(--divider-color) 50%, rgba(0,0,0,0) 100%);filter:blur(8px);transform:translateY(-50%);animation:divider-slide 9s linear infinite}
+      @keyframes divider-slide{from{transform:translateX(-50%) translateY(-50%)} to{transform:translateX(0%) translateY(-50%)}}
+
+      /* Reveal / fade animations */
+      .reveal{opacity:0;transform:translateY(16px) scale(0.995);transition:opacity 1600ms ease, transform 1600ms cubic-bezier(.2,.9,.2,1);will-change:transform,opacity}
+      .reveal.active{opacity:1;transform:translateY(0) scale(1)}
+      .reveal-fast{transition-duration:1200ms}
+      .cards .card{opacity:0;transform:translateY(18px);transition:opacity 1600ms ease, transform 1600ms cubic-bezier(.2,.9,.2,1)}
+      .cards .card.active{opacity:1;transform:translateY(0)}
+
+      /* Stats counters */
+      .stats{display:flex;gap:28px;justify-content:center;margin-top:18px}
+      .stat{min-width:140px;text-align:center}
+      .stat .num{font-size:34px;font-weight:800;color:var(--gold)}
+      .stat .label{color:var(--muted);margin-top:6px}
+
+      /* Make all sections share the hero's subtle champagne radial glow and dark overlay */
+      section, footer{
+        background-image: radial-gradient(circle at center, rgba(212,175,55,0.02) 0%, transparent 18%), linear-gradient(180deg, rgba(0,0,0,0.6), transparent);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        position:relative; z-index:1;
+      }
+
+      .section-about{padding:80px 6%;background:transparent;}      
+      .section-center{max-width:1100px;margin:0 auto}
+      .about-title{text-align:center;font-size:44px;font-weight:800}
+      .about-title .accent{color:var(--gold);text-shadow:0 0 18px rgba(212,175,55,0.28)}
+      .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+      .card{position:relative;overflow:visible;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));padding:28px;border-radius:18px;border:1px solid rgba(212,175,55,0.06);box-shadow:0 10px 40px rgba(212,175,55,0.02);transition:transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 280ms, border-color 200ms}
+      .card > img{width:100%;height:auto;object-fit:contain;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.04);display:block}
+      .about-image{width:56%;height:auto;display:block;border-radius:12px;margin:12px auto 0;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 28px rgba(0,0,0,0.30);max-width:560px}
+      .card::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.6);width:160%;height:160%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at center, rgba(212,175,55,0.42) 0%, rgba(212,160,45,0.26) 18%, rgba(212,150,30,0.10) 40%, transparent 65%);transition:opacity 300ms ease, transform 300ms ease;filter:blur(8px);mix-blend-mode:screen}
+      .card::after{content:"";position:absolute;inset:-6px;border-radius:20px;pointer-events:none;opacity:0;box-shadow:0 0 80px 14px rgba(212,175,55,0.28);transition:opacity 260ms, transform 260ms;filter:blur(6px);}
+      .card:hover{transform:translateY(-12px);border-color:rgba(212,175,55,0.9);box-shadow:0 36px 100px rgba(212,175,55,0.22), inset 0 0 68px rgba(212,175,55,0.06)}
+      .card:hover::after{opacity:1;transform:scale(1.04);box-shadow:0 0 120px 24px rgba(212,175,55,0.48)}
+      .card:hover::before{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+      .card *{position:relative;z-index:2}
+      .card h3{color:var(--navy);margin:0 0 8px 0}
+      .card p{color:var(--muted);margin:0}
+
+      footer{padding:40px 6%;border-top:1px solid rgba(212,175,55,0.06);margin-top:60px}
+      footer a{color:var(--muted);text-decoration:none}
+      footer a:hover{color:var(--gold);text-decoration:underline}
+      .footer-brand{display:inline-flex;align-items:center;gap:8px;color:var(--brand-purple);font-weight:700;font-size:14px;line-height:1}
+      .footer-brand img{width:16px;height:16px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;box-shadow:0 4px 12px rgba(0,0,0,0.35)}
+      .footer-brand:hover, .footer-brand:focus{color:var(--brand-purple);text-decoration:none;transform:translateY(-2px)}
+      .footer-grid{display:flex;gap:40px;align-items:flex-start;max-width:1100px;margin:0 auto}
+      .footer-col{flex:1;min-width:220px}
+      .copyright{margin-top:22px;text-align:center;color:rgba(255,255,255,0.55);font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+      /* Payment logos: inline in footer and centered like portfolio */
+      .payments{position:static;display:flex;gap:8px;align-items:center}
+      .payments img{height:34px;width:auto;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,0.45);transition:transform 180ms,filter 180ms,box-shadow 180ms;opacity:0.95}
+      .payments img:hover, .payments img:focus{transform:translateY(-4px) scale(1.03);filter:drop-shadow(0 8px 22px rgba(212,175,55,0.22));box-shadow:0 12px 38px rgba(212,175,55,0.12)}
+      @media (max-width:700px){.payments{display:none}}
+
+      /* Social icons */
+      .socials{display:flex;gap:10px;align-items:center;margin-top:8px}
+      .social-link{display:inline-flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none}
+      .social-link:hover,.social-link:focus{color:var(--gold)}
+      .social-icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+
+      @media (max-width:900px){
+        .cards{grid-template-columns:1fr}
+        .hero-title{font-size:36px}
+      }
+
+      /* Mobile-specific adjustments to better match desktop look on small screens */
+      @media (max-width:900px){
+        .topbar-inner{height:56px;padding:8px 12px;border-radius:20px}
+        .logo-img{height:34px;width:34px}
+        .logo span{font-size:14px}
+        .nav{gap:12px}
+        .nav a{font-size:14px;padding:6px 6px}
+        .contact-btn{padding:6px 10px;font-size:13px;border-radius:16px}
+        .hero{height:60vh}
+        .hero-video{width:92%;max-width:640px}
+        .hero-tagline{font-size:20px}
+        .hero-title{font-size:40px}
+        .section-about{padding:40px 4%}
+        .about-image{width:86%;max-width:420px}
+        .cards{gap:18px;margin-top:28px}
+        .card{padding:18px;border-radius:14px}
+        .card > img{height:auto}
+        footer{padding:32px 4%}
+        .footer-grid{flex-direction:column;gap:18px}
+        .payments{display:none}
+      }
+
+      /* Small phones: shrink header and tagline to fit fully */
+      @media (max-width:420px){
+        .topbar{top:10px}
+        .topbar-inner{height:44px;padding:6px 10px;border-radius:14px}
+        .logo-img{height:28px;width:28px}
+        .logo span{font-size:12px}
+        .nav{gap:8px}
+        .nav a{font-size:12px;padding:4px 6px}
+        .contact-btn{padding:6px 8px;font-size:12px;border-radius:14px}
+        .hero{height:50vh}
+        .hero-tagline{font-size:14px;line-height:1}
+        .hero-tagline .valera{display:inline-block}
+        .hero-tagline .pipe{margin:0 6px}
+        .hero-tagline .location{display:inline-block;font-size:12px}
+        .hero-title{font-size:28px}
+        .hero-video{max-width:92%}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="#home">
+          <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771713194/bqqbaklevz1vj0l1noew.png" alt="Valera logo" class="logo-img" onerror="this.style.display='none'" />
+          <span style="color:var(--gold);font-weight:700;letter-spacing:0.6px">VALERA</span>
+        </a>
+        <nav class="nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+        </nav>
+        <a class="contact-btn" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero" role="banner">
+        <canvas class="particle-canvas" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <div class="hero-tagline" aria-hidden="false"><span class="valera">VALERA</span><span class="pipe">|</span><span class="location">Based in TUNISIA</span></div>
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="false">
+            <source src="https://res.cloudinary.com/dcsqyanvv/video/upload/v1771712552/c074ei3rjksejgcvbvw2.mp4" type="video/mp4">
+            <!-- fallback image -->
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771713194/bqqbaklevz1vj0l1noew.png" alt="Valera" class="hero-logo" onerror="this.style.display='none'" />
+          </video>
+          
+        </div>
+
+        <!-- marquee removed -->
+          </section>
+
+          <div class="section-divider" aria-hidden="true"></div>
+
+      <section id="about" class="section-about">
+        <div class="section-center">
+          <h2 class="about-title">About <span class="accent">Us</span></h2>
+          <div style="text-align:center;color:var(--muted);max-width:720px;margin:18px auto">
+            <p>We offer:</p>
+            <ul class="about-list" style="list-style:none;padding-left:0;display:inline-block;text-align:left;"> 
+              <li style="margin:8px 0;color:var(--muted)">• Showcase Website & Hosting</li>
+              <li style="margin:8px 0;color:var(--muted)">• Showcase Website & 3D Animation</li>
+              <li style="margin:8px 0;color:var(--muted)">• Posters and graphiqus designs</li>
+            </ul>
+            <p style="margin-top:14px">Our mission: <strong style="color:var(--gold)">premium quality, affordable pricing.</strong></p>
+          </div>
+          <div class="about-media" style="text-align:center;">
+            <img class="about-image" src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771716445/bycyv7xzpqerpouenem3.jpg" alt="Valera - About" />
+          </div>
+
+          <div class="reveal stats" aria-hidden="true">
+              <div class="stat">
+                <div class="num" data-target="128">0</div>
+                <div class="label">Projects</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-target="54">0</div>
+                <div class="label">Clients</div>
+              </div>
+              <div class="stat">
+                <div class="num" data-target="7">0</div>
+                <div class="label">Years</div>
+              </div>
+            </div>
+          <div class="cards" id="services">
+            <article class="card">
+              <img class="card-img" src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771715729/zwzovn9nyuhvsukgl5r4.jpg" alt="Site Vitrine & hébergement" />
+              <h3>Site Vitrine & hébergement</h3>
+              <p>Sites web professionnels avec design moderne et hébergement.</p>
+              <p style="margin-top:16px;color:var(--gold);font-weight:700">À partir de 70 TND</p>
+            </article>
+            <article class="card">
+              <img class="card-img" src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771715800/gp1wgash9vrntbt6v54s.jpg" alt="Site Vitrine & animation 3D" />
+              <h3>Site Vitrine & animation 3D</h3>
+              <p>Création de sites web avec animations 3D spectaculaires.</p>
+              <p style="margin-top:16px;color:var(--gold);font-weight:700">À partir de 99 TND</p>
+            </article>
+            <article class="card">
+              <img class="card-img" src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771715841/pcedna3zddyme6uj3ljh.jpg" alt="Posters and graphiques designes" />
+              <h3>Posters and graphiques designes</h3>
+               <p>Création des photo graphique designes 3D spectaculaires.</p>
+              <p style="margin-top:16px;color:var(--gold);font-weight:700">À partir de 30 TND</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <footer id="contact">
+        <div class="section-center footer-grid">
+          <div class="footer-col">
+            <strong style="color:var(--gold)">Valera</strong><br><br>
+            <p style="color:var(--muted);margin-top:10px">Création de sites web, animation 3D, et design graphique haut de gamme.</p>
+          </div>
+          <div class="footer-col">
+            <strong style="color:var(--gold)">Services</strong><br><br>
+            <ul style="list-style:none;padding-left:0;margin-top:10px">
+              <li><a href="#services">Showcase Website & Hosting</a></li><br>
+              <li><a href="#services">Showcase Website & 3D Animation</a></li><br>
+              <li><a href="#services">Posters & Graphic Designs</a></li><br>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <strong style="color:var(--gold)">Contact</strong><br><br>
+            <ul style="list-style:none;padding-left:0;margin-top:10px">
+              <li>
+                <a class="social-link" href="https://www.instagram.com/valera.tn/" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+                    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+                  </svg>
+                  Instagram
+                </a>
+              </li><br>
+              <li>
+                <a class="social-link" href="https://discord.gg/Xvpwn5wRzn" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                    <circle cx="8.5" cy="10.5" r="0.9" fill="currentColor"/>
+                    <circle cx="15.5" cy="10.5" r="0.9" fill="currentColor"/>
+                  </svg>
+                  Discord
+                </a>
+              </li><br>
+              <li><a href="tel:+21654331818">+216 27 452 497</a></li><br>
+            </ul>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:1100px;margin:18px auto 0;padding-top:12px;border-top:1px solid rgba(212,175,55,0.04);gap:12px;flex-wrap:wrap;text-align:center">
+          <div class="copyright">© 2026 Valera. <a class="footer-brand" href="https://www.instagram.com/ishowfahed/" target="_blank" rel="noopener noreferrer"><img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771717008/smrtsq548upsnvkagkav.png" alt="Fahedox" /> Fahedox</a> — All rights reserved.</div>
+          <div class="payments" aria-hidden="true" style="margin-top:8px">
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771716065/whvl4ztgqw02vsxogkdp.png" alt="Payment logo 1" />
+            <img src="https://res.cloudinary.com/dcsqyanvv/image/upload/v1771716113/wsnkjgzfg2scamapqotp.png" alt="Payment logo 2" />
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      // Particle background
+      (function(){
+        const canvas = document.querySelector('.particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+
+        function resize(){
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        function rand(min,max){return Math.random()*(max-min)+min}
+
+        function init(){
+          particles = [];
+          const count = Math.max(8, Math.floor((w*h)/90000));
+          for(let i=0;i<count;i++){
+            particles.push({x:rand(0,w), y:rand(0,h), vx:rand(-0.4,0.4), vy:rand(-0.4,0.4), r:rand(0.6,2.6)});
+          }
+        }
+
+        function step(){
+          ctx.clearRect(0,0,w,h);
+          // keep canvas transparent so page black background shows through
+          ctx.fillStyle = 'rgba(0,0,0,0)';
+          ctx.fillRect(0,0,w,h);
+
+          particles.forEach(p=>{
+            p.x += p.vx; p.y += p.vy;
+            if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0;
+            ctx.beginPath(); ctx.fillStyle = 'rgba(212,175,55,0.95)'; ctx.globalAlpha = 0.95;
+            ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+          });
+
+          // draw connecting lines
+          for(let i=0;i<particles.length;i++){
+            for(let j=i+1;j<particles.length;j++){
+              const a = particles[i], b = particles[j];
+              const dx = a.x-b.x, dy = a.y-b.y; const d = Math.sqrt(dx*dx+dy*dy);
+              if(d<140){ ctx.beginPath(); ctx.strokeStyle = 'rgba(212,175,55,'+((140-d)/280)+')'; ctx.lineWidth = 0.6; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+            }
+          }
+
+          requestAnimationFrame(step);
+        }
+
+        function onResize(){ resize(); init(); }
+        window.addEventListener('resize', onResize);
+        resize(); init(); step();
+      })();
+
+      // smooth scroll for internal links
+      (function(){
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+          a.addEventListener('click', function(e){
+            const href = this.getAttribute('href');
+            if(href.length>1){
+              e.preventDefault();
+              const el = document.querySelector(href);
+              if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); window.history.pushState(null,'',href); }
+            }
+          })
+        })
+      })();
+
+      // marquee removed
+
+      // Reveal-on-scroll (toggle active when elements enter/leave viewport)
+      (function(){
+        function animateNumber(el, target, duration=1400){
+          const start = 0; const startTime = performance.now();
+          function tick(now){
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            el.textContent = Math.floor(progress * target);
+            if(progress < 1) requestAnimationFrame(tick);
+            else el.textContent = target;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        // auto-add reveal class to common content elements so they animate by default
+        const autoSelectors = ['.hero-inner', '.hero-tagline', '.hero-title', '.hero-sub', '.section-center h2', '.about-title', '.about-media', '.card', '.card img', '.cards .card', '.section-about p', '.page-title', '.featured-video', '.visit-wrap'];
+        autoSelectors.forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('reveal')));
+
+        // general observer: toggles 'active' when element is visible (and removes when not)
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('active');
+            else entry.target.classList.remove('active');
+          });
+        },{threshold:0.15});
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // cards: stagger reveal when each card becomes visible, remove when hidden
+        const cards = document.querySelectorAll('.cards .card');
+        if(cards.length){
+          const cardObs = new IntersectionObserver((entries)=>{
+            entries.forEach(entry => {
+              const el = entry.target; const i = Array.prototype.indexOf.call(cards, el);
+              if(entry.isIntersecting){ setTimeout(()=> el.classList.add('active'), i*120); }
+              else { el.classList.remove('active'); }
+            });
+          },{threshold:0.12});
+          cards.forEach(c=> cardObs.observe(c));
+        }
+
+        // stats counters: animate once when visible
+        const statsEl = document.querySelector('.stats');
+        if(statsEl){
+          const statsObs = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+              if(entry.isIntersecting){
+                statsEl.querySelectorAll('.num').forEach(n=>{
+                  const target = parseInt(n.getAttribute('data-target')||'0',10);
+                  animateNumber(n, target, 1400);
+                });
+                obs.unobserve(entry.target);
+              }
+            });
+          },{threshold:0.5});
+          statsObs.observe(statsEl);
+        }
+      })();
+    </script>
+  </body>
+</html>
